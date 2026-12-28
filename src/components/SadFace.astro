@@ -1,0 +1,24 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 120 120"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <circle cx="60" cy="60" r="52" stroke="white" stroke-width="6"></circle>
+  <ellipse cx="44" cy="50" rx="5.2" ry="8.2" fill="white"></ellipse>
+  <ellipse cx="76" cy="50" rx="5.2" ry="8.2" fill="white"></ellipse>
+  <path
+    d="M38 80c7.4-11 14.6-16 22-16s14.6 5 22 16"
+    stroke="white"
+    stroke-width="6.5"
+    stroke-linecap="round"></path>
+</svg>

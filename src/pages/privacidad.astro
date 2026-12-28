@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { withBase } from "../lib/paths";
+---
+
+<BaseLayout
+  title="Privacidad | estastriste.com"
+  description="Política de privacidad de la campaña en estastriste.com."
+>
+  <main class="page">
+    <article class="legal">
+      <a class="back" href={withBase()}>estastriste.com</a>
+      <h1>Política de privacidad</h1>
+      <p class="updated">Última actualización: 28 de diciembre de 2026</p>
+
+      <p>
+        Esta política explica cómo Sueños Music Festival trata la información personal
+        recogida en estastriste.com. Complementa la{" "}
+        <a href="https://suenosmusicfestival.com/privacy/">Política de privacidad de Sueños</a>,
+        que a su vez sigue el marco de privacidad de Live Nation.
+      </p>
+
+      <h2>Qué información recogemos</h2>
+      <ul>
+        <li>Nombre, correo electrónico y número de teléfono que envías en el formulario.</li>
+        <li>
+          Datos técnicos básicos, como dirección IP, navegador, dispositivo y páginas
+          visitadas, si se activan herramientas de medición.
+        </li>
+      </ul>
+
+      <h2>Cómo la usamos</h2>
+      <ul>
+        <li>Para registrar tu solicitud y avisarte de novedades de esta campaña.</li>
+        <li>Para enviar mensajes de texto y correos si te registraste para recibirlos.</li>
+        <li>Para operar, proteger y mejorar el sitio.</li>
+        <li>Para cumplir la ley y responder a solicitudes válidas.</li>
+      </ul>
+
+      <h2>Con quién la compartimos</h2>
+      <p>
+        Usamos proveedores que nos ayudan a operar el sitio y el registro, incluido
+        HubSpot. Podemos compartir información dentro de la familia de empresas de Live
+        Nation y con socios de la campaña solo cuando el consentimiento y el uso
+        permitido lo autoricen. No compartimos datos de consentimiento de mensajes de
+        texto con terceros para su propio marketing.
+      </p>
+
+      <h2>Mensajes de texto</h2>
+      <p>
+        Si nos das tu número, podemos enviarte mensajes automatizados sobre esta
+        campaña. Responde STOP para cancelar y HELP para ayuda. El consentimiento no es
+        condición de compra.
+      </p>
+
+      <h2>Tus opciones</h2>
+      <p>
+        Puedes pedir acceso, corrección o eliminación de tu información, y puedes
+        dejar de recibir correos o mensajes de texto. Si resides en California, también
+        puedes ejercer los derechos de la CCPA, incluido el derecho a saber, eliminar y
+        oponerte a la venta o intercambio de información personal, escribiendo a{" "}
+        <a href="mailto:privacy@livenation.com">privacy@livenation.com</a>
+        {" "}o llamando al 855-663-0019.
+      </p>
+
+      <h2>Menores</h2>
+      <p>
+        El sitio no está dirigido a menores de 13 años. No recogemos a sabiendas
+        información de menores de 13 años.
+      </p>
+
+      <h2>Conservación y seguridad</h2>
+      <p>
+        Conservamos la información el tiempo necesario para la campaña, el cumplimiento
+        legal y la resolución de disputas. Usamos medidas razonables de seguridad, aunque
+        ningún sistema es completamente seguro.
+      </p>
+
+      <h2>Contacto</h2>
+      <p>
+        Live Nation Entertainment, Inc.<br />
+        9348 Civic Center Drive<br />
+        Beverly Hills, CA 90210<br />
+        Atención: Privacy Officer, Legal<br />
+        <a href="mailto:privacy@livenation.com">privacy@livenation.com</a>
+      </p>
+    </article>
+    <SiteFooter />
+  </main>
+</BaseLayout>

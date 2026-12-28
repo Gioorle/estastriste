@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/paths";
+---
+
+<BaseLayout title="No encontrado | estastriste.com" description="Página no encontrada.">
+  <main class="page">
+    <div class="shell">
+      <p class="domain">estastriste.com</p>
+      <h1 class="headline">Esta página no existe.</h1>
+      <p class="lede"><a href={withBase()}>Volver al inicio</a></p>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,189 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SadFace from "../components/SadFace.astro";
+import { withBase } from "../lib/paths";
+
+const portalId =
+  import.meta.env.PUBLIC_HUBSPOT_PORTAL_ID || "43436856";
+const formId =
+  import.meta.env.PUBLIC_HUBSPOT_FORM_ID ||
+  "c9df8512-d86e-4a79-8552-716e49719264";
+---
+
+<BaseLayout
+  title="¿Andas triste o qué? | estastriste.com"
+  description="Ya casi se acaba la tristeza. Regístrate para enterarte antes que nadie."
+>
+  <main class="page">
+    <div class="shell">
+      <p class="domain">estastriste.com</p>
+      <SadFace class="mark" />
+      <h1 class="headline">¿Andas triste o qué?</h1>
+      <p class="subhead" id="intro-subhead">Ya casi se acaba la tristeza.</p>
+      <p class="lede" id="intro-lede">Algo bueno viene. Regístrate para enterarte antes que nadie.</p>
+
+      <form class="signup" id="signup-form" novalidate>
+        <div class="field">
+          <label class="sr-only" for="nombre">Nombre</label>
+          <input
+            id="nombre"
+            name="nombre"
+            type="text"
+            autocomplete="name"
+            placeholder="Nombre"
+            required
+          />
+        </div>
+        <div class="field">
+          <label class="sr-only" for="correo">Correo electrónico</label>
+          <input
+            id="correo"
+            name="correo"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            placeholder="Correo electrónico"
+            required
+          />
+        </div>
+        <div class="field">
+          <label class="sr-only" for="telefono">Número de teléfono</label>
+          <input
+            id="telefono"
+            name="telefono"
+            type="tel"
+            autocomplete="tel"
+            inputmode="tel"
+            placeholder="Número de teléfono"
+            required
+          />
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <button class="submit" type="submit">Quiero enterarme</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="consent">
+          Al registrarte, aceptas recibir mensajes de texto y correos sobre esta campaña.
+          El consentimiento no es condición de compra. Responde HELP para ayuda y STOP para
+          cancelar. Pueden aplicar tarifas de mensajes y datos.{" "}
+          <a href={withBase("terminos")}>Términos</a>
+          {" · "}
+          <a href={withBase("privacidad")}>Privacidad</a>
+        </p>
+      </form>
+
+      <div class="thanks" id="thanks" hidden>
+        <h2>Listo.</h2>
+        <p>Te avisamos antes que nadie.</p>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<script define:vars={{ portalId, formId }}>
+  const form = document.getElementById("signup-form");
+  const thanks = document.getElementById("thanks");
+  const status = document.getElementById("form-status");
+  const submit = form?.querySelector("button[type='submit']");
+
+  const fields = {
+    nombre: document.getElementById("nombre"),
+    correo: document.getElementById("correo"),
+    telefono: document.getElementById("telefono"),
+    company: document.getElementById("company"),
+  };
+
+  function setInvalid(input, invalid) {
+    if (input) input.setAttribute("aria-invalid", invalid ? "true" : "false");
+  }
+
+  function digits(value) {
+    return value.replace(/\D/g, "");
+  }
+
+  function showThanks() {
+    form.hidden = true;
+    thanks.hidden = false;
+    document.getElementById("intro-subhead")?.setAttribute("hidden", "");
+    document.getElementById("intro-lede")?.setAttribute("hidden", "");
+  }
+
+  function validate() {
+    const nombre = fields.nombre.value.trim();
+    const correo = fields.correo.value.trim();
+    const telefono = fields.telefono.value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+    const phoneOk = digits(telefono).length >= 10;
+
+    setInvalid(fields.nombre, nombre.length < 2);
+    setInvalid(fields.correo, !emailOk);
+    setInvalid(fields.telefono, !phoneOk);
+
+    if (nombre.length < 2) return "Escribe tu nombre.";
+    if (!emailOk) return "Escribe un correo válido.";
+    if (!phoneOk) return "Escribe un número de teléfono válido.";
+    return "";
+  }
+
+  async function sendToHubSpot(payload) {
+    const response = await fetch(
+      `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fields: [
+            { name: "firstname", value: payload.nombre },
+            { name: "email", value: payload.correo },
+            { name: "phone", value: payload.telefono },
+          ],
+          context: {
+            pageUri: window.location.href,
+            pageName: document.title,
+          },
+        }),
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error("hubspot");
+    }
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    status.textContent = "";
+
+    if (fields.company.value) {
+      showThanks();
+      return;
+    }
+
+    const error = validate();
+    if (error) {
+      status.textContent = error;
+      return;
+    }
+
+    submit.disabled = true;
+
+    try {
+      if (portalId && formId) {
+        await sendToHubSpot({
+          nombre: fields.nombre.value.trim(),
+          correo: fields.correo.value.trim(),
+          telefono: fields.telefono.value.trim(),
+        });
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 350));
+      }
+
+      showThanks();
+    } catch {
+      status.textContent = "No se pudo enviar. Inténtalo de nuevo.";
+      submit.disabled = false;
+    }
+  });
+</script>

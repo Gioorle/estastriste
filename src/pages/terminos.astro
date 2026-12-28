@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { withBase } from "../lib/paths";
+---
+
+<BaseLayout
+  title="Términos y condiciones | estastriste.com"
+  description="Términos y condiciones de la campaña en estastriste.com."
+>
+  <main class="page">
+    <article class="legal">
+      <a class="back" href={withBase()}>estastriste.com</a>
+      <h1>Términos y condiciones</h1>
+      <p class="updated">Última actualización: 28 de diciembre de 2026</p>
+
+      <p>
+        Estos términos regulan el uso de estastriste.com y el registro para recibir
+        novedades de esta campaña. El sitio es operado por Sueños Music Festival
+        (“Sueños”, “nosotros”). Al usar el sitio o enviar el formulario, aceptas estos
+        términos, la{" "}
+        <a href={withBase("privacidad")}>Política de privacidad</a> y, cuando
+        corresponda, los{" "}
+        <a href="https://help.livenation.com/hc/en-us/articles/10468828916113-Terms-of-Use"
+          >Términos de uso de Live Nation</a
+        >, que son los mismos términos enlazados desde el sitio de Sueños.
+      </p>
+
+      <h2>1. Uso del sitio</h2>
+      <p>
+        Puedes usar este sitio solo para fines personales y lícitos. No puedes copiar,
+        alterar, interferir ni intentar acceder a sistemas, datos o cuentas sin
+        autorización. Podemos suspender o retirar el sitio en cualquier momento.
+      </p>
+
+      <h2>2. Registro</h2>
+      <p>
+        El formulario pide nombre, correo electrónico y número de teléfono. Debes
+        proporcionar información verdadera y actual. El registro no vende boletos, no
+        reserva acceso a ningún evento y no garantiza compra, entrada ni disponibilidad.
+      </p>
+
+      <h2>3. Mensajes de texto y correo</h2>
+      <p>
+        Al registrarte, autorizas a Sueños a enviarte mensajes de texto automatizados y
+        correos sobre esta campaña y novedades relacionadas. El consentimiento no es
+        condición de ninguna compra. La frecuencia puede variar. Responde HELP para
+        ayuda y STOP para cancelar los mensajes de texto. Pueden aplicar tarifas de
+        mensajes y datos. Puedes darte de baja de los correos con el enlace incluido en
+        cada mensaje.
+      </p>
+
+      <h2>4. Privacidad y uso de datos</h2>
+      <p>
+        Tratamos los datos del registro según la{" "}
+        <a href={withBase("privacidad")}>Política de privacidad</a>. Solo compartiremos datos con
+        socios de la campaña cuando exista un consentimiento adecuado y un uso
+        permitido. Los datos de consentimiento para mensajes de texto no se comparten
+        con terceros para su propio marketing.
+      </p>
+
+      <h2>5. Propiedad intelectual</h2>
+      <p>
+        El diseño, textos, gráficos y demás contenido del sitio pertenecen a Sueños o a
+        sus licenciantes. No puedes usarlos sin permiso previo por escrito.
+      </p>
+
+      <h2>6. Eventos y boletos</h2>
+      <p>
+        Cualquier evento, artista, fecha o venta de boletos se rige por los términos
+        aplicables de Live Nation, Ticketmaster y el organizador del evento. Los
+        artistas y horarios pueden cambiar o cancelarse. Este sitio no procesa pagos.
+      </p>
+
+      <h2>7. Exclusión de garantías</h2>
+      <p>
+        El sitio se ofrece “tal cual”. No garantizamos que el servicio sea ininterrumpido,
+        seguro o libre de errores, ni que la información esté siempre completa o
+        actualizada.
+      </p>
+
+      <h2>8. Limitación de responsabilidad</h2>
+      <p>
+        En la medida permitida por la ley, Sueños y Live Nation no serán responsables
+        por daños indirectos, incidentales o consecuentes derivados del uso del sitio o
+        de los mensajes de la campaña.
+      </p>
+
+      <h2>9. Ley aplicable</h2>
+      <p>
+        Estos términos se rigen por las leyes aplicables en Estados Unidos, sin
+        perjuicio de los derechos que te correspondan como consumidor. Cualquier
+        disputa relacionada con productos o servicios de Live Nation o Ticketmaster
+        también puede estar sujeta al acuerdo de arbitraje de sus Términos de uso.
+      </p>
+
+      <h2>10. Cambios</h2>
+      <p>
+        Podemos actualizar estos términos publicando una nueva versión en esta página.
+        El uso continuo del sitio después de un cambio implica aceptación de la versión
+        vigente.
+      </p>
+
+      <h2>11. Contacto</h2>
+      <p>
+        Para preguntas sobre estos términos, escribe a
+        <a href="mailto:privacy@livenation.com">privacy@livenation.com</a>.
+      </p>
+    </article>
+    <SiteFooter />
+  </main>
+</BaseLayout>
