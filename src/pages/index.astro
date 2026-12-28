@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SadFace from "../components/SadFace.astro";
 import { withBase } from "../lib/paths";
 
 const portalId =
@@ -16,8 +15,7 @@ const formId =
 >
   <main class="page">
     <div class="shell">
-      <p class="domain">estastriste.com</p>
-      <SadFace class="mark" />
+      <img class="mark" src={withBase("sad-face.png")} alt="" width="733" height="828" />
       <h1 class="headline">¿Andas triste o qué?</h1>
       <p class="subhead" id="intro-subhead">Ya casi se acaba la tristeza.</p>
       <p class="lede" id="intro-lede">Algo bueno viene. Regístrate para enterarte antes que nadie.</p>
