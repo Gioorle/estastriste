@@ -53,6 +53,15 @@ svg {
   flex: 1;
 }
 
+.page-center {
+  padding-block: 1.35rem;
+}
+
+.page-center .shell {
+  flex: 0 1 auto;
+  margin-block: auto;
+}
+
 .mark {
   width: 6.4rem;
   height: auto;
@@ -268,6 +277,10 @@ svg {
 @media (min-width: 720px) {
   .page {
     padding-top: 2.2rem;
+  }
+
+  .page-center {
+    padding-block: 2rem;
   }
 
   .mark {
